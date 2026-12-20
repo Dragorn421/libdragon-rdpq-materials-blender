@@ -74,6 +74,8 @@ class glTF2ImportUserExtension:
         assert scene is not None
         if not util.LIBDRAGON_RDPQ(scene).gltf_extension_import.enabled:
             return
+        if gltf_material.extensions is None:
+            return
         jmat = gltf_material.extensions.get(gltf_extension_common.glTF_extension_name)
         if jmat is None:
             return
